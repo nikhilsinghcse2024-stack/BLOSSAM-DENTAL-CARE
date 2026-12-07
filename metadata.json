@@ -1,0 +1,6 @@
+{
+  "name": "Blossam Dental Care",
+  "description": "Gentle dental, children's dentistry, and skin & hair care clinic in Sikandra, Agra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

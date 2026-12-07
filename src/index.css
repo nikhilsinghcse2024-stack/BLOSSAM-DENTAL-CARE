@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pearl: #FBF8F5;
+  --color-petal: #F6E7E4;
+  --color-aubergine: #2A1A2D;
+  --color-orchid: #8C5A7A;
+  --color-rosewood: #754764;
+  --color-champagne: #C9A66B;
+  --color-taupe: #7C6F72;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FBF8F5;
+    color: #2A1A2D;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FBF8F5;
+    color: #2A1A2D;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8C5A7A;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle organic film-grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+/* Shimmer for ImagePlaceholder */
+@keyframes softShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.placeholder-shimmer {
+  animation: softShimmer 3.6s ease-in-out infinite;
+}
+
+/* Marquee continuous scroll */
+@keyframes marqueeSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marqueeSlide 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle twinkle for the champagne sparkle */
+@keyframes softTwinkle {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.sparkle-twinkle {
+  animation: softTwinkle 4.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-shimmer,
+  .marquee-track,
+  .sparkle-twinkle {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly where horizontal chips scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
