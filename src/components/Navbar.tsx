@@ -73,7 +73,7 @@ export function Navbar({ onOpenBooking, onScrollTo }: NavbarProps) {
               : 'border-[#C9A66B]/25 bg-[#FBF8F5]/75 backdrop-blur-md'
           }`}
         >
-          {/* Brand Zone: Mobile = 44x44 pill only; Desktop = pill + single-line wordmark */}
+          {/* Brand Zone: Pill + clinic name visible on all viewports */}
           <a
             href="#top"
             onClick={(e) => {
@@ -81,18 +81,19 @@ export function Navbar({ onOpenBooking, onScrollTo }: NavbarProps) {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             aria-label="Blossam Dental Care — Back to top"
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 rounded-full pr-1"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0 rounded-full pr-1"
           >
             <BlossomLogoPill />
-            <span className="hidden lg:inline-block font-display text-xl font-medium tracking-tight text-[#2A1A2D] whitespace-nowrap shrink-0">
-              {SITE.clinic.name}
+            <span className="font-display text-[15px] leading-[1.08] sm:text-lg lg:text-xl sm:leading-none font-medium tracking-tight text-[#2A1A2D] sm:whitespace-nowrap shrink-0">
+              <span className="block sm:inline">Blossam </span>
+              <span className="block sm:inline">Dental Care</span>
             </span>
           </a>
 
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-8"
+            className="hidden md:flex items-center gap-4 lg:gap-8"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -102,7 +103,7 @@ export function Navbar({ onOpenBooking, onScrollTo }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(link.id);
                 }}
-                className="text-sm font-medium text-[#7C6F72] transition-colors hover:text-[#2A1A2D] whitespace-nowrap shrink-0"
+                className="text-[13px] lg:text-sm font-medium text-[#7C6F72] transition-colors hover:text-[#2A1A2D] whitespace-nowrap shrink-0"
               >
                 {link.label}
               </a>
